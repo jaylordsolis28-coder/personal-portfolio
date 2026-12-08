@@ -1,235 +1,485 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jay Lord R. Solis — IT Student and aspiring Web Developer">
-    <title>Jay Lord R. Solis | Portfolio</title>
 
+    <title>Jay Lord R. Solis — BSIT Student</title>
+
+    <!-- Apply saved theme before the page loads -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+            document.documentElement.setAttribute("data-theme", savedTheme);
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "var(--primary)",
+                        "on-primary": "var(--on-primary)",
+                        "primary-container": "var(--primary-container)",
+                        "on-primary-container": "var(--on-primary-container)",
+                        secondary: "var(--secondary)",
+                        "on-secondary": "var(--on-secondary)",
+                        "secondary-container": "var(--secondary-container)",
+                        "on-secondary-container": "var(--on-secondary-container)",
+                        tertiary: "var(--tertiary)",
+                        "on-tertiary": "var(--on-tertiary)",
+                        error: "var(--error)",
+                        "on-error": "var(--on-error)",
+                        background: "var(--background)",
+                        "on-background": "var(--on-background)",
+                        surface: "var(--surface)",
+                        "surface-dim": "var(--surface-dim)",
+                        "surface-bright": "var(--surface-bright)",
+                        "surface-container-lowest": "var(--surface-container-lowest)",
+                        "surface-container-low": "var(--surface-container-low)",
+                        "surface-container": "var(--surface-container)",
+                        "surface-container-high": "var(--surface-container-high)",
+                        "surface-container-highest": "var(--surface-container-highest)",
+                        "on-surface": "var(--on-surface)",
+                        "surface-variant": "var(--surface-variant)",
+                        "on-surface-variant": "var(--on-surface-variant)",
+                        outline: "var(--outline)",
+                        "outline-variant": "var(--outline-variant)"
+                    },
+
+                    borderRadius: {
+                        sm: "4px",
+                        DEFAULT: "8px",
+                        md: "12px",
+                        lg: "16px",
+                        xl: "24px",
+                        full: "9999px"
+                    },
+
+                    spacing: {
+                        "gutter-xs": "4px",
+                        "gutter-sm": "8px",
+                        "gutter-md": "16px",
+                        "gutter-lg": "24px",
+                        "gutter-xl": "32px",
+                        section: "64px",
+                        "page-margin": "24px"
+                    },
+
+                    fontFamily: {
+                        display: ['"Red Hat Text"', "sans-serif"],
+                        headline: ['"Red Hat Text"', "sans-serif"],
+                        body: ['"Instrument Sans"', "sans-serif"],
+                        label: ['"Instrument Sans"', "sans-serif"]
+                    },
+
+                    fontSize: {
+                        "display-lg": ["52px", {
+                            lineHeight: "60px",
+                            letterSpacing: "-1px",
+                            fontWeight: "700"
+                        }],
+                        "display-lg-mobile": ["32px", {
+                            lineHeight: "40px",
+                            letterSpacing: "-0.5px",
+                            fontWeight: "700"
+                        }],
+                        "headline-lg": ["36px", {
+                            lineHeight: "44px",
+                            letterSpacing: "-0.5px",
+                            fontWeight: "600"
+                        }],
+                        "headline-lg-mobile": ["28px", {
+                            lineHeight: "36px",
+                            letterSpacing: "-0.25px",
+                            fontWeight: "600"
+                        }],
+                        "headline-md": ["24px", {
+                            lineHeight: "32px",
+                            letterSpacing: "-0.25px",
+                            fontWeight: "600"
+                        }],
+                        "headline-sm": ["20px", {
+                            lineHeight: "28px",
+                            fontWeight: "600"
+                        }],
+                        "body-lg": ["18px", {
+                            lineHeight: "28px"
+                        }],
+                        "body-md": ["16px", {
+                            lineHeight: "24px"
+                        }],
+                        "body-sm": ["14px", {
+                            lineHeight: "20px"
+                        }],
+                        "label-lg": ["15px", {
+                            lineHeight: "20px",
+                            fontWeight: "600"
+                        }],
+                        "label-md": ["13px", {
+                            lineHeight: "18px",
+                            letterSpacing: "0.25px",
+                            fontWeight: "500"
+                        }],
+                        "label-sm": ["12px", {
+                            lineHeight: "16px",
+                            letterSpacing: "0.5px",
+                            fontWeight: "500"
+                        }]
+                    },
+
+                    transitionDuration: {
+                        "state-change": "150ms",
+                        "surface-enter": "250ms",
+                        "surface-exit": "150ms"
+                    },
+
+                    transitionTimingFunction: {
+                        "state-change": "ease-out",
+                        "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+                        "surface-exit": "cubic-bezier(0.3, 0, 1, 1)"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Text:wght@500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="css.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <style>
-        .education-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin-left: 8px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 600;
-            line-height: 1.3;
-            vertical-align: middle;
-            white-space: nowrap;
-        }
-
-        .education-status.completed {
-            color: #16834a;
-            background: rgba(22, 131, 74, 0.10);
-        }
-
-        .education-status.ongoing {
-            color: #a66a12;
-            background: rgba(217, 155, 50, 0.13);
-        }
-
-        .education-spinner {
-            display: inline-block;
-            animation: education-spin 1.2s linear infinite;
-            font-size: 0.9rem;
-        }
-
-        @keyframes education-spin {
-            to { transform: rotate(360deg); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .education-spinner { animation: none; }
-        }
-    </style>
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
 </head>
 
-<body>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+<div class="min-h-screen flex flex-col bg-surface text-on-surface">
 
     <!-- NAVIGATION -->
-    <header class="navbar">
-        <a href="#home" class="brand">
-            <span class="brand-mark">JL</span>
-            <span>Jay Lord Solis</span>
-        </a>
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
 
-        <nav id="main-nav" class="nav-links" aria-label="Main navigation">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact" class="nav-cta">Contact</a>
+            <a href="#home" class="inline-flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors rounded">
+                <span class="flex items-center justify-center w-8 h-8 rounded bg-secondary-container text-primary font-headline text-label-lg">J</span>
+                <span class="font-headline text-label-lg">Jay Lord R. Solis</span>
+            </a>
+
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-lg">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#hobbies" class="nav-link">Hobbies</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#certifications" class="nav-link">Certifications</a>
+                <a href="#contact" class="nav-link text-primary">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+
+                <button
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Switch to light mode"
+                    title="Switch theme"
+                    class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-primary hover:text-primary transition-colors"
+                >
+                    <span id="theme-icon" class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+                </button>
+
+                <button
+                    id="mobile-menu-toggle"
+                    type="button"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav-panel"
+                    class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-primary hover:text-primary"
+                >
+                    <span id="mobile-menu-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MOBILE NAVIGATION -->
+        <nav id="mobile-nav-panel" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-outline-variant bg-surface-container-low px-gutter-lg py-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#skills" class="mobile-nav-link">Skills</a>
+                <a href="#hobbies" class="mobile-nav-link">Hobbies</a>
+                <a href="#education" class="mobile-nav-link">Education</a>
+                <a href="#projects" class="mobile-nav-link">Projects</a>
+                <a href="#certifications" class="mobile-nav-link">Certifications</a>
+                <a href="#contact" class="mobile-nav-link text-primary">Contact</a>
+            </div>
         </nav>
-
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-            <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-            <span class="theme-toggle-text">Dark</span>
-        </button>
-
-        <button class="menu-btn" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
     </header>
 
-    <main>
+    <main class="flex-1">
 
-        <!-- HERO -->
-        <section id="home" class="hero section">
-            <div class="hero-content">
-                <p class="eyebrow">OPEN TO OPPORTUNITIES</p>
+        <!-- HOME / HERO -->
+        <section id="home" class="max-w-6xl mx-auto px-gutter-lg py-section md:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
-                <h1><span>Jay Lord Solis.</span></h1>
+                <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
 
-                <h2>IT Student &amp; Aspiring Web Developer and Programmer</h2>
+                    <div class="flex flex-col gap-gutter-sm">
+                        <span class="inline-flex items-center gap-gutter-sm self-start px-3 py-1 rounded-full bg-secondary-container text-primary font-body text-label-sm">
+                            <span class="material-symbols-outlined text-body-sm">school</span>
+                            <span>3RD-YEAR BSIT STUDENT</span>
+                        </span>
 
-                <p class="hero-text">
-                    I develop practical digital solutions through web development,
-                    programming, and database technologies. I enjoy transforming
-                    ideas into functional, efficient, and user-friendly applications
-                    while focusing on clean design and a smooth user experience.
-                    I am passionate about improving my programming skills, exploring
-                    modern web technologies, and creating digital solutions that
-                    are both useful and impactful.
-                </p>
+                        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">
+                            Jay Lord R. Solis
+                        </h1>
 
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">View My Work <span>↗</span></a>
-                    <a href="#contact" class="btn btn-outline">Let's Connect</a>
-                </div>
-
-                <div class="quick-info">
-                    <div>
-                        <strong>01</strong>
-                        <span>Information Technology</span>
+                        <p class="font-headline text-headline-sm text-primary">
+                            BS Information Technology Student
+                        </p>
                     </div>
 
-                    <div>
-                        <strong>02</strong>
-                        <span>Web &amp; Database Development</span>
+                    <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+                        Building clean, dependable web applications and database-driven software. Currently advancing my skills in full-stack development at Davao del Sur State College.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+
+                        <a href="#projects" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary transition-colors">
+                            <span>View Projects</span>
+                            <span class="material-symbols-outlined text-body-lg">arrow_downward</span>
+                        </a>
+
+                        <a href="#contact" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-body text-label-lg hover:border-primary hover:text-primary transition-colors">
+                            Contact Me
+                        </a>
+
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container text-on-surface border border-outline-variant font-body text-label-lg hover:border-primary hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-body-lg">code</span>
+                            GitHub
+                        </a>
+
                     </div>
                 </div>
+
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="w-64 sm:w-72 md:w-80 p-gutter-sm rounded-xl bg-surface-container border border-outline-variant">
+                        <img
+                            src="profile.png"
+                            alt="Portrait of Jay Lord R. Solis"
+                            class="w-full aspect-square object-cover rounded-lg"
+                        >
+                    </div>
+                </div>
+
             </div>
+        </section>
 
-            <div class="hero-card">
-                <div class="photo-frame">
-                    <img class="profile-image" src="profile.png" alt="Jay Lord Solis">
-                </div>
+        <!-- ABOUT ME -->
+        <section id="about" class="border-t border-outline-variant bg-surface-container-low">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section">
 
-                <div class="profile-meta">
-                    <span>BASED IN</span>
-                    <strong>Digos City, Davao del Sur, Philippines</strong>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+                    <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+                        <span class="section-label">About Me</span>
+                        <h2 class="section-heading">
+                            Focused on practical software & web craft
+                        </h2>
+                    </div>
+
+                    <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+                        <div class="flex flex-col gap-gutter-md">
+                            <p class="font-body text-body-lg text-on-surface max-w-prose">
+                                I am Jay Lord R. Solis, a 3rd-year Bachelor of Science in Information Technology student at Davao del Sur State College with a strong interest in programming and modern web development.
+                            </p>
+
+                            <p class="font-body text-body-md text-on-surface-variant max-w-prose">
+                                My academic journey started in senior high school under the Computer Systems Servicing strand and continued into college software engineering, where I have built desktop management systems in Java and MySQL alongside web applications using PHP, Laravel, HTML, CSS, and JavaScript. I enjoy turning real-world operational workflows into clean, maintainable code.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+
+                            <div class="info-card">
+                                <span class="info-label">ACADEMIC YEAR</span>
+                                <span class="info-value">3rd Year BSIT</span>
+                            </div>
+
+                            <div class="info-card">
+                                <span class="info-label">PRIMARY FOCUS</span>
+                                <span class="info-value">Web Development</span>
+                            </div>
+
+                            <div class="info-card">
+                                <span class="info-label">GOAL</span>
+                                <span class="info-value">Web Development</span>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ABOUT -->
-        <section id="about" class="section split-section">
-            <div class="section-heading">
-                <span>01</span>
-                <h2>About Me</h2>
-            </div>
+        <!-- TECHNICAL SKILLS -->
+        <section id="skills" class="border-t border-outline-variant">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
 
-            <div class="section-content">
-                <p class="lead">
-                    I am an Information Technology student with a strong passion
-                    for developing practical, innovative, and user-focused technology
-                    solutions.
-                </p>
+                <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                    <span class="section-label">Technical Skills</span>
+                    <h2 class="section-heading">Core disciplines, languages & tools</h2>
+                    <p class="font-body text-body-md text-on-surface-variant">
+                        Technologies and foundations I use across coursework, personal builds, and database-backed systems.
+                    </p>
+                </div>
 
-                <p>
-                    My interests include web development, programming, artificial
-                    intelligence, and other emerging technologies. I enjoy
-                    continuously learning and exploring new tools, technologies,
-                    and development approaches that can improve the way digital
-                    solutions are created. I am particularly interested in
-                    transforming ideas into functional, user-friendly, and
-                    meaningful digital applications that can address real-world
-                    needs. Through continuous learning and hands-on projects,
-                    I aim to strengthen my technical skills, expand my knowledge,
-                    and develop innovative solutions that can create value for
-                    users and organizations.
-                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
 
-                <div class="details-grid">
-                    <div class="detail">
-                        <span>NAME</span>
-                        <strong>Jay Lord R. Solis</strong>
+                    <article class="skill-domain-card">
+                        <span class="skill-icon">
+                            <span class="material-symbols-outlined">terminal</span>
+                        </span>
+                        <div>
+                            <h3 class="card-heading">Programming</h3>
+                            <p class="card-description">
+                                Object-oriented problem solving, data structures, and structured application logic in Java and PHP.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="skill-domain-card">
+                        <span class="skill-icon">
+                            <span class="material-symbols-outlined">language</span>
+                        </span>
+                        <div>
+                            <h3 class="card-heading">Web Development</h3>
+                            <p class="card-description">
+                                Responsive interfaces, semantic markup, client-side interactivity, and MVC backend workflows with Laravel and MySQL.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md">
+
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">coffee</span>
+                        <div>
+                            <span class="technology-name">Java</span>
+                            <span class="technology-description">OOP & Desktop</span>
+                        </div>
                     </div>
 
-                    <div class="detail">
-                        <span>FIELD</span>
-                        <strong>Information Technology</strong>
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">dns</span>
+                        <div>
+                            <span class="technology-name">PHP</span>
+                            <span class="technology-description">Server-Side</span>
+                        </div>
                     </div>
 
-                    <div class="detail">
-                        <span>ROLE</span>
-                        <strong>IT Student / Web Developer / Programmer</strong>
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">html</span>
+                        <div>
+                            <span class="technology-name">HTML</span>
+                            <span class="technology-description">Semantic Markup</span>
+                        </div>
                     </div>
 
-                    <div class="detail">
-                        <span>LOCATION</span>
-                        <strong>Digos City, Davao del Sur, Philippines</strong>
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">css</span>
+                        <div>
+                            <span class="technology-name">CSS</span>
+                            <span class="technology-description">Responsive UI</span>
+                        </div>
                     </div>
+
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">javascript</span>
+                        <div>
+                            <span class="technology-name">JavaScript</span>
+                            <span class="technology-description">Interactivity</span>
+                        </div>
+                    </div>
+
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">database</span>
+                        <div>
+                            <span class="technology-name">MySQL</span>
+                            <span class="technology-description">Relational DB</span>
+                        </div>
+                    </div>
+
+                    <div class="technology-card">
+                        <span class="material-symbols-outlined text-primary text-headline-sm">layers</span>
+                        <div>
+                            <span class="technology-name">Laravel</span>
+                            <span class="technology-description">PHP Framework</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
         <!-- SKILLS & HOBBIES -->
-        <section id="skills" class="section skills-section hobbies-section">
+        <section id="hobbies" class="border-t border-outline-variant bg-surface-container-low">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-lg">
 
-            <div class="section-heading">
-                <span>02</span>
-                <h2>Skills &amp; Hobbies</h2>
-            </div>
+                <div class="flex flex-col gap-gutter-sm">
+                    <span class="section-label">Skills & Hobbies</span>
+                    <h2 class="font-headline text-headline-md text-on-surface">Outside of coding</h2>
+                </div>
 
-            <div class="section-content">
-                <p class="lead">
-                    My skills, hobbies, and daily life interests:
-                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
 
-                <div class="hobbies-list">
-
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-code"></i>
-                        <span>Programming</span>
+                    <div class="hobby-card">
+                        <span class="hobby-icon">
+                            <span class="material-symbols-outlined">movie</span>
+                        </span>
+                        <h3>Movies</h3>
                     </div>
 
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-globe"></i>
-                        <span>Web Development</span>
+                    <div class="hobby-card">
+                        <span class="hobby-icon">
+                            <span class="material-symbols-outlined">sports_esports</span>
+                        </span>
+                        <h3>Online Games</h3>
                     </div>
 
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-film"></i>
-                        <span>Movies</span>
+                    <div class="hobby-card">
+                        <span class="hobby-icon">
+                            <span class="material-symbols-outlined">directions_run</span>
+                        </span>
+                        <h3>Running</h3>
                     </div>
 
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span>Online Games</span>
+                    <div class="hobby-card">
+                        <span class="hobby-icon">
+                            <span class="material-symbols-outlined">bedtime</span>
+                        </span>
+                        <h3>Sleeping</h3>
                     </div>
 
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-person-running"></i>
-                        <span>Running</span>
-                    </div>
-
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-bed"></i>
-                        <span>Sleeping</span>
-                    </div>
-
-                    <div class="hobby-chip">
-                        <i class="fa-solid fa-music"></i>
-                        <span>Music</span>
+                    <div class="hobby-card">
+                        <span class="hobby-icon">
+                            <span class="material-symbols-outlined">headphones</span>
+                        </span>
+                        <h3>Music</h3>
                     </div>
 
                 </div>
@@ -237,332 +487,321 @@
         </section>
 
         <!-- EDUCATION -->
-        <section id="education" class="section skills-section">
-            <div class="section-heading">
-                <span>03</span>
-                <h2>Education</h2>
+        <section id="education" class="border-t border-outline-variant">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+
+                <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                    <span class="section-label">Education</span>
+                    <h2 class="section-heading">Education timeline</h2>
+                </div>
+
+                <ol class="relative border-l border-outline-variant ml-3 flex flex-col gap-gutter-lg">
+
+                    <li class="timeline-item">
+                        <span class="timeline-dot active"></span>
+                        <article class="timeline-card active-card">
+                            <header class="flex items-center justify-between gap-gutter-sm">
+                                <span class="section-label">3rd Year · Currently Studying</span>
+                                <span class="material-symbols-outlined text-primary text-headline-sm">school</span>
+                            </header>
+                            <h3 class="card-heading">Davao del Sur State College</h3>
+                            <p class="card-description">BS Information Technology</p>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <article class="timeline-card">
+                            <header class="flex items-center justify-between gap-gutter-sm">
+                                <span class="timeline-label">Senior High School</span>
+                                <span class="material-symbols-outlined text-outline text-headline-sm">memory</span>
+                            </header>
+                            <h3 class="card-heading">Digos City National High School</h3>
+                            <p class="card-description">TVL – Computer Systems Servicing</p>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <article class="timeline-card">
+                            <header class="flex items-center justify-between gap-gutter-sm">
+                                <span class="timeline-label">Junior High School</span>
+                                <span class="material-symbols-outlined text-outline text-headline-sm">directions_run</span>
+                            </header>
+                            <h3 class="card-heading">Digos City National High School</h3>
+                            <p class="card-description">Special Program in Sports</p>
+                        </article>
+                    </li>
+
+                    <li class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <article class="timeline-card">
+                            <header class="flex items-center justify-between gap-gutter-sm">
+                                <span class="timeline-label">Elementary</span>
+                                <span class="material-symbols-outlined text-outline text-headline-sm">menu_book</span>
+                            </header>
+                            <h3 class="card-heading">G. Reusora Elementary School</h3>
+                            <p class="card-description">Elementary Education</p>
+                        </article>
+                    </li>
+
+                </ol>
             </div>
+        </section>
 
-            <div class="section-content">
-                <p class="lead">My academic journey and educational background.</p>
+        <!-- PROJECTS -->
+        <section id="projects" class="border-t border-outline-variant bg-surface-container-low">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
 
-                <div class="skills-grid education-grid">
+                <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                    <span class="section-label">Projects</span>
+                    <h2 class="section-heading">Selected academic & personal work</h2>
+                    <p class="font-body text-body-md text-on-surface-variant">
+                        Systems and web applications built to practice database design, structured logic, and responsive interfaces.
+                    </p>
+                </div>
 
-                    <article class="skill-card education-card">
-                        <div>
-                            <span class="skill-number">COLLEGE</span>
-                            <span class="education-status ongoing">
-                                <span class="education-spinner" aria-hidden="true">⟳</span>
-                                Ongoing
-                            </span>
+                <!-- FOUR PROJECT CARDS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-gutter-lg">
 
-                            <h3>Bachelor of Science in Information Technology</h3>
-                            <p>Davao del Sur State College</p>
-                            <small>Currently pursuing my degree as a 3rd-year college student.</small>
+                    <!-- PHARMAULTRA -->
+                    <article class="project-card">
+                        <div class="flex flex-col gap-gutter-md">
+                            <header class="flex flex-col gap-gutter-md">
+                                <span class="project-icon">
+                                    <span class="material-symbols-outlined">medication</span>
+                                </span>
+                                <div>
+                                    <h3 class="card-heading">PharmaUltra</h3>
+                                    <p class="text-primary text-body-sm">Pharmacy Management System</p>
+                                </div>
+                            </header>
+
+                            <p class="card-description">
+                                Desktop management system designed to handle medicine inventory, stock tracking, and pharmacy transaction records with a relational database backend.
+                            </p>
+
+                            <div class="flex flex-wrap gap-gutter-sm">
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">MySQL</span>
+                            </div>
                         </div>
+
+                        <footer class="project-footer">
+                            <span>Coursework Project</span>
+                            <span>Local Archive</span>
+                        </footer>
                     </article>
 
-                    <article class="skill-card education-card">
-                        <div>
-                            <span class="skill-number">SENIOR HIGH SCHOOL</span>
-                            <span class="education-status completed">
-                                <span aria-hidden="true">✓</span>
-                                Completed
-                            </span>
+                    <!-- LIBRARY MANAGEMENT SYSTEM -->
+                    <article class="project-card">
+                        <div class="flex flex-col gap-gutter-md">
+                            <header class="flex flex-col gap-gutter-md">
+                                <span class="project-icon">
+                                    <span class="material-symbols-outlined">local_library</span>
+                                </span>
+                                <div>
+                                    <h3 class="card-heading">Library Management System</h3>
+                                    <p class="text-primary text-body-sm">Catalog & Circulation System</p>
+                                </div>
+                            </header>
 
-                            <h3>Senior High School</h3>
-                            <p>Digos City National High School</p>
-                            <small>Technical-Vocational-Livelihood (TVL) · Computer Systems Servicing (CSS)</small>
-                            <small>Graduated with honors</small>
-                            <small>Club and student organization officer</small>
+                            <p class="card-description">
+                                Structured catalog, member borrowing, and return-tracking application built to streamline book inventory and circulation workflows.
+                            </p>
+
+                            <div class="flex flex-wrap gap-gutter-sm">
+                                <span class="tech-tag">Java</span>
+                                <span class="tech-tag">MySQL</span>
+                            </div>
                         </div>
+
+                        <footer class="project-footer">
+                            <span>Coursework Project</span>
+                            <span>Local Archive</span>
+                        </footer>
                     </article>
 
-                    <article class="skill-card education-card">
-                        <div>
-                            <span class="skill-number">JUNIOR HIGH SCHOOL</span>
-                            <span class="education-status completed">
-                                <span aria-hidden="true">✓</span>
-                                Completed
-                            </span>
+                    <!-- PERSONAL PORTFOLIO -->
+                    <article class="project-card">
+                        <div class="flex flex-col gap-gutter-md">
+                            <header class="flex flex-col gap-gutter-md">
+                                <span class="project-icon">
+                                    <span class="material-symbols-outlined">web</span>
+                                </span>
+                                <div>
+                                    <h3 class="card-heading">Personal Portfolio Website</h3>
+                                    <p class="text-primary text-body-sm">Responsive Developer Portfolio</p>
+                                </div>
+                            </header>
 
-                            <h3>Junior High School</h3>
-                            <p>Digos City National High School</p>
-                            <small>Special Program in Sports (SPS)</small>
-                            <small>Chess player</small>
+                            <p class="card-description">
+                                A responsive single-page portfolio showcasing my IT background, technical stack, academic timeline, and contact channels.
+                            </p>
+
+                            <div class="flex flex-wrap gap-gutter-sm">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
                         </div>
+
+                        <footer class="project-footer">
+                            <span>Personal Build</span>
+                            <span class="text-primary">Currently Viewing</span>
+                        </footer>
                     </article>
 
-                    <article class="skill-card education-card">
-                        <div>
-                            <span class="skill-number">ELEMENTARY</span>
-                            <span class="education-status completed">
-                                <span aria-hidden="true">✓</span>
-                                Completed
-                            </span>
+                    <!-- MAHARLIKANS INSURANCE CAPSTONE -->
+                    <article class="project-card">
+                        <div class="flex flex-col gap-gutter-md">
 
-                            <h3>Elementary</h3>
-                            <p>G. Reusora Elementary School</p>
-                            <small>Graduated with honors</small>
-                            <small>Athletics · Track and Field</small>
+                            <header class="flex flex-col gap-gutter-md">
+                                <span class="project-icon">
+                                    <span class="material-symbols-outlined">policy</span>
+                                </span>
+
+                                <div>
+                                    <h3 class="card-heading">
+                                        Maharlikans Insurance Services
+                                    </h3>
+
+                                    <p class="text-primary text-body-sm">
+                                        Insurance Membership and Payment Management System
+                                    </p>
+                                </div>
+                            </header>
+
+                            <p class="card-description">
+                                Development of a Web-Based Insurance Membership and Payment Management System with Predictive Payment Analytics and Agent Performance Monitoring for Maharlikans Insurance Services in Digos City, Davao del Sur.
+                            </p>
+
+                            <div class="flex flex-wrap gap-gutter-sm">
+                                <span class="tech-tag">Web-Based System</span>
+                                <span class="tech-tag">Database Management</span>
+                                <span class="tech-tag">Predictive Analytics</span>
+                            </div>
                         </div>
+
+                        <footer class="project-footer">
+                            <span>BSIT Capstone Project</span>
+                            <span class="text-primary">Awaiting Adviser Review</span>
+                        </footer>
                     </article>
 
                 </div>
             </div>
         </section>
 
-        <!-- PROJECTS -->
-        <section id="projects" class="section projects-section">
-            <div class="section-heading">
-                <span>04</span>
-                <h2>Projects</h2>
-            </div>
+        <!-- CERTIFICATIONS -->
+        <section id="certifications" class="border-t border-outline-variant">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
 
-            <div class="section-content">
-                <p class="lead">A showcase of innovative projects and technological creations.</p>
+                <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                    <span class="section-label">Certifications & Achievements</span>
+                    <h2 class="section-heading">Credentials & milestones</h2>
+                </div>
 
-                <div class="projects-grid">
+                <div class="p-gutter-xl rounded-lg bg-surface-container-low border border-dashed border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg">
 
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span>PROJECT 01</span>
+                    <div class="flex items-start gap-gutter-md">
+                        <span class="project-icon">
+                            <span class="material-symbols-outlined">workspace_premium</span>
+                        </span>
+
+                        <div class="flex flex-col gap-gutter-xs">
+                            <h3 class="card-heading">Ready for Upcoming Credentials</h3>
+                            <p class="card-description max-w-prose">
+                                This space is reserved for verified technical certifications, workshops, and academic achievements as I continue developing my IT skills.
+                            </p>
                         </div>
+                    </div>
 
-                        <h3>PharmaUltra</h3>
-
-                        <p>
-                            PharmaUltra is a pharmacy management system
-                            designed to simplify and organize daily
-                            pharmacy operations. It helps manage medicine
-                            inventory, monitor stock levels, record sales
-                            and purchases, maintain customer information,
-                            and generate reports. By bringing these tasks
-                            into one system, PharmaUltra helps pharmacy
-                            staff work more efficiently, keep records
-                            organized, and provide better service to customers.
-                        </p>
-
-                        <div class="tags">
-                            <span>Java</span>
-                            <span>MySQL</span>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span>PROJECT 02</span>
-                        </div>
-
-                        <h3>Library Management System</h3>
-
-                        <p>
-                            Library Management System is a software application
-                            designed to simplify and organize library operations.
-                            It helps manage books, track borrowing and returning,
-                            maintain member records, monitor book availability,
-                            and manage overdue items. By automating these tasks,
-                            the system helps librarians work more efficiently,
-                            keeps library records organized, and makes it easier
-                            for users to find and borrow books.
-                        </p>
-
-                        <div class="tags">
-                            <span>Java</span>
-                            <span>Database</span>
-                            <span>MySQL</span>
-                        </div>
-                    </article>
+                    <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant text-label-sm shrink-0">
+                        In Progress
+                    </span>
 
                 </div>
             </div>
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="contact-section">
-            <div class="contact-copy">
-                <p class="eyebrow">06 — CONTACT</p>
-                <h2>Let's turn ideas into reality.</h2>
+        <section id="contact" class="border-t border-outline-variant bg-surface-container-low">
+            <div class="max-w-6xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
 
-                <p>
-                    If you're looking for an enthusiastic IT student who is ready
-                    to learn, collaborate, and contribute, I'd be happy to connect.
-                </p>
-            </div>
+                <div class="flex flex-col gap-gutter-sm max-w-2xl">
+                    <span class="section-label">Contact</span>
+                    <h2 class="section-heading">Let's connect</h2>
+                    <p class="font-body text-body-md text-on-surface-variant">
+                        Open to collaborative student projects, networking, and opportunities to grow as a web developer.
+                    </p>
+                </div>
 
-            <div class="contact-form contact-links">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
 
-                <a class="contact-link" href="https://www.facebook.com/share/1U2srJSH1Z/" target="_blank" rel="noopener">
-                    <span class="app-logo" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.2c0-.9.3-1.5 1.6-1.5h1.7V2.8c-.3-.1-1.3-.2-2.5-.2-2.4 0-4.1 1.5-4.1 4.1v2.3H7v3.1h3.1v8h3.4Z"/>
-                        </svg>
-                    </span>
+                    <a href="mailto:jaylordsolis28@gmail.com" class="contact-card">
+                        <span class="contact-icon">
+                            <span class="material-symbols-outlined">mail</span>
+                        </span>
+                        <div>
+                            <h3>Email</h3>
+                            <p>Direct inquiry</p>
+                        </div>
+                    </a>
 
-                    <span>
-                        <strong>Facebook</strong>
-                        <small>Connect with me on Facebook</small>
-                    </span>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <span class="contact-icon">
+                            <span class="material-symbols-outlined">code</span>
+                        </span>
+                        <div>
+                            <h3>GitHub</h3>
+                            <p>Developer profile</p>
+                        </div>
+                    </a>
 
-                    <span>↗</span>
-                </a>
+                    <a href="https://www.facebook.com/share/1U2srJSH1Z/" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <span class="contact-icon">
+                            <span class="material-symbols-outlined">public</span>
+                        </span>
+                        <div>
+                            <h3>Facebook</h3>
+                            <p>Social profile</p>
+                        </div>
+                    </a>
 
-                <a class="contact-link" href="https://www.instagram.com/yoso_sol?stkn=NXQyMmsxdzNrZ3hk" target="_blank" rel="noopener">
-                    <span class="app-logo" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M7.5 2.5h9A5 5 0 0 1 21.5 7.5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3h-9Zm9.3 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-                        </svg>
-                    </span>
+                    <a href="https://www.instagram.com/yoso_sol?stkn=NXQyMmsxdzNrZ3hk" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <span class="contact-icon">
+                            <span class="material-symbols-outlined">photo_camera</span>
+                        </span>
+                        <div>
+                            <h3>Instagram</h3>
+                            <p>Updates & photos</p>
+                        </div>
+                    </a>
 
-                    <span>
-                        <strong>Instagram</strong>
-                        <small>Follow me on Instagram</small>
-                    </span>
-
-                    <span>↗</span>
-                </a>
-
-                <a class="contact-link" href="mailto:jaylordsolis28@gmail.com">
-                    <span class="app-logo" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5v-11Zm2 1.2v.5l6.5 4.8 6.5-4.8v-.5H5.5Zm13 9.3V9.1l-6.1 4.5a1 1 0 0 1-1.2 0L5.5 9.1v7.9h13Z"/>
-                        </svg>
-                    </span>
-
-                    <span>
-                        <strong>Email</strong>
-                        <small>Send me an email</small>
-                    </span>
-
-                    <span>→</span>
-                </a>
-
+                </div>
             </div>
         </section>
 
     </main>
 
     <!-- FOOTER -->
-    <footer>
-        <div>
-            <strong>Jay Lord R. Solis</strong>
-            <span>IT Student · Web Developer · Programmer</span>
-        </div>
+    <footer class="border-t border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
 
-        <p>© 2026 Jay Lord R. Solis. All rights reserved.</p>
+            <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-label-lg text-on-surface">Jay Lord R. Solis</span>
+                <span class="font-body text-body-sm text-outline">· BS Information Technology</span>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant">
+                © <span id="current-year">2026</span> Jay Lord R. Solis. All rights reserved.
+            </p>
+
+        </div>
     </footer>
 
-    <audio id="profile-hover-sound" preload="auto" aria-hidden="true">
-        <source src="audio/profile-hover.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- JAVASCRIPT -->
-    <script>
-        const menuBtn = document.querySelector('.menu-btn');
-        const nav = document.querySelector('.nav-links');
-        const themeToggle = document.querySelector('.theme-toggle');
-        const profileImage = document.querySelector('.profile-image');
-        const profileHoverSound = document.querySelector('#profile-hover-sound');
-
-        let clickAudioContext;
-
-        const playClickSound = () => {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return;
-
-            clickAudioContext ??= new AudioContextClass();
-
-            if (clickAudioContext.state === 'suspended') {
-                clickAudioContext.resume();
-            }
-
-            const oscillator = clickAudioContext.createOscillator();
-            const gain = clickAudioContext.createGain();
-            const now = clickAudioContext.currentTime;
-
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(760, now);
-            oscillator.frequency.exponentialRampToValueAtTime(420, now + .045);
-
-            gain.gain.setValueAtTime(.045, now);
-            gain.gain.exponentialRampToValueAtTime(.001, now + .045);
-
-            oscillator.connect(gain);
-            gain.connect(clickAudioContext.destination);
-
-            oscillator.start(now);
-            oscillator.stop(now + .045);
-        };
-
-        document.querySelectorAll('button, .btn, .nav-links a, .contact-link')
-            .forEach(control => {
-                control.addEventListener('click', playClickSound);
-            });
-
-        const setTheme = (darkMode) => {
-            document.body.classList.toggle('dark-mode', darkMode);
-
-            themeToggle.setAttribute('aria-pressed', darkMode);
-            themeToggle.setAttribute(
-                'aria-label',
-                darkMode ? 'Switch to light mode' : 'Switch to dark mode'
-            );
-
-            themeToggle.querySelector('.theme-toggle-text').textContent =
-                darkMode ? 'Light' : 'Dark';
-
-            localStorage.setItem(
-                'portfolio-theme',
-                darkMode ? 'dark' : 'light'
-            );
-        };
-
-        setTheme(localStorage.getItem('portfolio-theme') === 'dark');
-
-        themeToggle.addEventListener('click', () => {
-            setTheme(!document.body.classList.contains('dark-mode'));
-        });
-
-        profileImage.addEventListener('mouseenter', () => {
-            if (!profileHoverSound) return;
-
-            profileHoverSound.currentTime = 0;
-            profileHoverSound.play().catch(() => {});
-        });
-
-        menuBtn.addEventListener('click', () => {
-            const open = nav.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', open);
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                nav.classList.remove('open');
-                menuBtn.setAttribute('aria-expanded', 'false');
-            });
-        });
-
-        const sections = document.querySelectorAll('main section[id]');
-        const links = document.querySelectorAll('.nav-links a');
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    links.forEach(link => {
-                        link.classList.toggle(
-                            'active',
-                            link.getAttribute('href') === '#' + entry.target.id
-                        );
-                    });
-                }
-            });
-        }, {
-            rootMargin: '-35% 0px -55% 0px',
-            threshold: 0
-        });
-
-        sections.forEach(section => observer.observe(section));
-    </script>
+</div>
 
 </body>
 </html>
