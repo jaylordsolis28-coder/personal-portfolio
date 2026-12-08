@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jay Lord R. Solis — IT Student and aspiring Web Developer">
+    <title>Jay Lord R. Solis | Portfolio</title>
+
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .education-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 8px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            line-height: 1.3;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .education-status.completed {
+            color: #16834a;
+            background: rgba(22, 131, 74, 0.10);
+        }
+
+        .education-status.ongoing {
+            color: #a66a12;
+            background: rgba(217, 155, 50, 0.13);
+        }
+
+        .education-spinner {
+            display: inline-block;
+            animation: education-spin 1.2s linear infinite;
+            font-size: 0.9rem;
+        }
+
+        @keyframes education-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .education-spinner { animation: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="brand">
+            <span class="brand-mark">JL</span>
+            <span>Jay Lord Solis</span>
+        </a>
+
+        <nav id="main-nav" class="nav-links" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact" class="nav-cta">Contact</a>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+            <span class="theme-toggle-text">Dark</span>
+        </button>
+
+        <button class="menu-btn" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="home" class="hero section">
+            <div class="hero-content">
+                <p class="eyebrow">OPEN TO OPPORTUNITIES</p>
+
+                <h1><span>Jay Lord Solis.</span></h1>
+
+                <h2>IT Student &amp; Aspiring Web Developer and Programmer</h2>
+
+                <p class="hero-text">
+                    I develop practical digital solutions through web development,
+                    programming, and database technologies. I enjoy transforming
+                    ideas into functional, efficient, and user-friendly applications
+                    while focusing on clean design and a smooth user experience.
+                    I am passionate about improving my programming skills, exploring
+                    modern web technologies, and creating digital solutions that
+                    are both useful and impactful.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">View My Work <span>↗</span></a>
+                    <a href="#contact" class="btn btn-outline">Let's Connect</a>
+                </div>
+
+                <div class="quick-info">
+                    <div>
+                        <strong>01</strong>
+                        <span>Information Technology</span>
+                    </div>
+
+                    <div>
+                        <strong>02</strong>
+                        <span>Web &amp; Database Development</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="photo-frame">
+                    <img class="profile-image" src="profile.png" alt="Jay Lord Solis">
+                </div>
+
+                <div class="profile-meta">
+                    <span>BASED IN</span>
+                    <strong>Digos City, Davao del Sur, Philippines</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section split-section">
+            <div class="section-heading">
+                <span>01</span>
+                <h2>About Me</h2>
+            </div>
+
+            <div class="section-content">
+                <p class="lead">
+                    I am an Information Technology student with a strong passion
+                    for developing practical, innovative, and user-focused technology
+                    solutions.
+                </p>
+
+                <p>
+                    My interests include web development, programming, artificial
+                    intelligence, and other emerging technologies. I enjoy
+                    continuously learning and exploring new tools, technologies,
+                    and development approaches that can improve the way digital
+                    solutions are created. I am particularly interested in
+                    transforming ideas into functional, user-friendly, and
+                    meaningful digital applications that can address real-world
+                    needs. Through continuous learning and hands-on projects,
+                    I aim to strengthen my technical skills, expand my knowledge,
+                    and develop innovative solutions that can create value for
+                    users and organizations.
+                </p>
+
+                <div class="details-grid">
+                    <div class="detail">
+                        <span>NAME</span>
+                        <strong>Jay Lord R. Solis</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>FIELD</span>
+                        <strong>Information Technology</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>ROLE</span>
+                        <strong>IT Student / Web Developer / Programmer</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>LOCATION</span>
+                        <strong>Digos City, Davao del Sur, Philippines</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS & HOBBIES -->
+        <section id="skills" class="section skills-section hobbies-section">
+
+            <div class="section-heading">
+                <span>02</span>
+                <h2>Skills &amp; Hobbies</h2>
+            </div>
+
+            <div class="section-content">
+                <p class="lead">
+                    My skills, hobbies, and daily life interests:
+                </p>
+
+                <div class="hobbies-list">
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Programming</span>
+                    </div>
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Web Development</span>
+                    </div>
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Movies</span>
+                    </div>
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Online Games</span>
+                    </div>
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-person-running"></i>
+                        <span>Running</span>
+                    </div>
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-bed"></i>
+                        <span>Sleeping</span>
+                    </div>
+
+                    <div class="hobby-chip">
+                        <i class="fa-solid fa-music"></i>
+                        <span>Music</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education" class="section skills-section">
+            <div class="section-heading">
+                <span>03</span>
+                <h2>Education</h2>
+            </div>
+
+            <div class="section-content">
+                <p class="lead">My academic journey and educational background.</p>
+
+                <div class="skills-grid education-grid">
+
+                    <article class="skill-card education-card">
+                        <div>
+                            <span class="skill-number">COLLEGE</span>
+                            <span class="education-status ongoing">
+                                <span class="education-spinner" aria-hidden="true">⟳</span>
+                                Ongoing
+                            </span>
+
+                            <h3>Bachelor of Science in Information Technology</h3>
+                            <p>Davao del Sur State College</p>
+                            <small>Currently pursuing my degree as a 3rd-year college student.</small>
+                        </div>
+                    </article>
+
+                    <article class="skill-card education-card">
+                        <div>
+                            <span class="skill-number">SENIOR HIGH SCHOOL</span>
+                            <span class="education-status completed">
+                                <span aria-hidden="true">✓</span>
+                                Completed
+                            </span>
+
+                            <h3>Senior High School</h3>
+                            <p>Digos City National High School</p>
+                            <small>Technical-Vocational-Livelihood (TVL) · Computer Systems Servicing (CSS)</small>
+                            <small>Graduated with honors</small>
+                            <small>Club and student organization officer</small>
+                        </div>
+                    </article>
+
+                    <article class="skill-card education-card">
+                        <div>
+                            <span class="skill-number">JUNIOR HIGH SCHOOL</span>
+                            <span class="education-status completed">
+                                <span aria-hidden="true">✓</span>
+                                Completed
+                            </span>
+
+                            <h3>Junior High School</h3>
+                            <p>Digos City National High School</p>
+                            <small>Special Program in Sports (SPS)</small>
+                            <small>Chess player</small>
+                        </div>
+                    </article>
+
+                    <article class="skill-card education-card">
+                        <div>
+                            <span class="skill-number">ELEMENTARY</span>
+                            <span class="education-status completed">
+                                <span aria-hidden="true">✓</span>
+                                Completed
+                            </span>
+
+                            <h3>Elementary</h3>
+                            <p>G. Reusora Elementary School</p>
+                            <small>Graduated with honors</small>
+                            <small>Athletics · Track and Field</small>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section projects-section">
+            <div class="section-heading">
+                <span>04</span>
+                <h2>Projects</h2>
+            </div>
+
+            <div class="section-content">
+                <p class="lead">A showcase of innovative projects and technological creations.</p>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <span>PROJECT 01</span>
+                        </div>
+
+                        <h3>PharmaUltra</h3>
+
+                        <p>
+                            PharmaUltra is a pharmacy management system
+                            designed to simplify and organize daily
+                            pharmacy operations. It helps manage medicine
+                            inventory, monitor stock levels, record sales
+                            and purchases, maintain customer information,
+                            and generate reports. By bringing these tasks
+                            into one system, PharmaUltra helps pharmacy
+                            staff work more efficiently, keep records
+                            organized, and provide better service to customers.
+                        </p>
+
+                        <div class="tags">
+                            <span>Java</span>
+                            <span>MySQL</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <span>PROJECT 02</span>
+                        </div>
+
+                        <h3>Library Management System</h3>
+
+                        <p>
+                            Library Management System is a software application
+                            designed to simplify and organize library operations.
+                            It helps manage books, track borrowing and returning,
+                            maintain member records, monitor book availability,
+                            and manage overdue items. By automating these tasks,
+                            the system helps librarians work more efficiently,
+                            keeps library records organized, and makes it easier
+                            for users to find and borrow books.
+                        </p>
+
+                        <div class="tags">
+                            <span>Java</span>
+                            <span>Database</span>
+                            <span>MySQL</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact-section">
+            <div class="contact-copy">
+                <p class="eyebrow">06 — CONTACT</p>
+                <h2>Let's turn ideas into reality.</h2>
+
+                <p>
+                    If you're looking for an enthusiastic IT student who is ready
+                    to learn, collaborate, and contribute, I'd be happy to connect.
+                </p>
+            </div>
+
+            <div class="contact-form contact-links">
+
+                <a class="contact-link" href="https://www.facebook.com/share/1U2srJSH1Z/" target="_blank" rel="noopener">
+                    <span class="app-logo" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.2c0-.9.3-1.5 1.6-1.5h1.7V2.8c-.3-.1-1.3-.2-2.5-.2-2.4 0-4.1 1.5-4.1 4.1v2.3H7v3.1h3.1v8h3.4Z"/>
+                        </svg>
+                    </span>
+
+                    <span>
+                        <strong>Facebook</strong>
+                        <small>Connect with me on Facebook</small>
+                    </span>
+
+                    <span>↗</span>
+                </a>
+
+                <a class="contact-link" href="https://www.instagram.com/yoso_sol?stkn=NXQyMmsxdzNrZ3hk" target="_blank" rel="noopener">
+                    <span class="app-logo" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.5 2.5h9A5 5 0 0 1 21.5 7.5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3h-9Zm9.3 1.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4ZM12 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+                        </svg>
+                    </span>
+
+                    <span>
+                        <strong>Instagram</strong>
+                        <small>Follow me on Instagram</small>
+                    </span>
+
+                    <span>↗</span>
+                </a>
+
+                <a class="contact-link" href="mailto:jaylordsolis28@gmail.com">
+                    <span class="app-logo" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h12a2.5 2.5 0 0 1 2.5 2.5v11A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.5-2.5v-11Zm2 1.2v.5l6.5 4.8 6.5-4.8v-.5H5.5Zm13 9.3V9.1l-6.1 4.5a1 1 0 0 1-1.2 0L5.5 9.1v7.9h13Z"/>
+                        </svg>
+                    </span>
+
+                    <span>
+                        <strong>Email</strong>
+                        <small>Send me an email</small>
+                    </span>
+
+                    <span>→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <strong>Jay Lord R. Solis</strong>
+            <span>IT Student · Web Developer · Programmer</span>
+        </div>
+
+        <p>© 2026 Jay Lord R. Solis. All rights reserved.</p>
+    </footer>
+
+    <audio id="profile-hover-sound" preload="auto" aria-hidden="true">
+        <source src="audio/profile-hover.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const menuBtn = document.querySelector('.menu-btn');
+        const nav = document.querySelector('.nav-links');
+        const themeToggle = document.querySelector('.theme-toggle');
+        const profileImage = document.querySelector('.profile-image');
+        const profileHoverSound = document.querySelector('#profile-hover-sound');
+
+        let clickAudioContext;
+
+        const playClickSound = () => {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+
+            clickAudioContext ??= new AudioContextClass();
+
+            if (clickAudioContext.state === 'suspended') {
+                clickAudioContext.resume();
+            }
+
+            const oscillator = clickAudioContext.createOscillator();
+            const gain = clickAudioContext.createGain();
+            const now = clickAudioContext.currentTime;
+
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(760, now);
+            oscillator.frequency.exponentialRampToValueAtTime(420, now + .045);
+
+            gain.gain.setValueAtTime(.045, now);
+            gain.gain.exponentialRampToValueAtTime(.001, now + .045);
+
+            oscillator.connect(gain);
+            gain.connect(clickAudioContext.destination);
+
+            oscillator.start(now);
+            oscillator.stop(now + .045);
+        };
+
+        document.querySelectorAll('button, .btn, .nav-links a, .contact-link')
+            .forEach(control => {
+                control.addEventListener('click', playClickSound);
+            });
+
+        const setTheme = (darkMode) => {
+            document.body.classList.toggle('dark-mode', darkMode);
+
+            themeToggle.setAttribute('aria-pressed', darkMode);
+            themeToggle.setAttribute(
+                'aria-label',
+                darkMode ? 'Switch to light mode' : 'Switch to dark mode'
+            );
+
+            themeToggle.querySelector('.theme-toggle-text').textContent =
+                darkMode ? 'Light' : 'Dark';
+
+            localStorage.setItem(
+                'portfolio-theme',
+                darkMode ? 'dark' : 'light'
+            );
+        };
+
+        setTheme(localStorage.getItem('portfolio-theme') === 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(!document.body.classList.contains('dark-mode'));
+        });
+
+        profileImage.addEventListener('mouseenter', () => {
+            if (!profileHoverSound) return;
+
+            profileHoverSound.currentTime = 0;
+            profileHoverSound.play().catch(() => {});
+        });
+
+        menuBtn.addEventListener('click', () => {
+            const open = nav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open);
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        const sections = document.querySelectorAll('main section[id]');
+        const links = document.querySelectorAll('.nav-links a');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    links.forEach(link => {
+                        link.classList.toggle(
+                            'active',
+                            link.getAttribute('href') === '#' + entry.target.id
+                        );
+                    });
+                }
+            });
+        }, {
+            rootMargin: '-35% 0px -55% 0px',
+            threshold: 0
+        });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+
+</body>
+</html>
